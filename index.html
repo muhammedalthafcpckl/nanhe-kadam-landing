@@ -21,6 +21,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero-bundle-560.webp" as="image" media="(max-width: 700px)">
 <link rel="preload" href="img/hero-bundle.webp" as="image" media="(min-width: 701px)">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
@@ -97,7 +98,7 @@ header .btn{min-height:42px;font-size:15px;padding:0 18px;border-radius:10px}
 .dots button::after{content:"";position:absolute;inset:-10px -4px}
 .dots button[aria-current=true]{width:20px;background:var(--teal)}
 .look{background:#fff;border-bottom:1px solid var(--line);padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(32px,4vw,56px)}
-.look .car{--w:62%;margin:22px calc(-1*max(5vw,18px)) 0}
+ .look .car{--w:80%;margin:22px calc(-1*max(5vw,18px)) 0}
 .look .hint{font-size:13.5px;color:var(--soft);margin:10px 0 0}
 /* stats */
 .stats{background:var(--paper);border-bottom:1px solid var(--line);padding:22px max(5vw,18px)}
@@ -212,6 +213,45 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
 .bar b{font:700 22px/1 var(--fh);letter-spacing:-.02em;color:var(--deep)}.bar small{display:block;font-size:12px;color:var(--soft);font-weight:600;margin-top:3px}
 .bar .btn{min-height:48px;font-size:15.5px;padding:0 20px}
 .hide{display:none!important}
+
+/* ---------- motion ---------- */
+.btn[data-plan=bundle],.btn[data-plan=premium]{position:relative;overflow:hidden;isolation:isolate;animation:wig 5s ease-in-out 1.5s infinite}
+.btn[data-plan=bundle]::after,.btn[data-plan=premium]::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-18deg);animation:shine 3s ease-in-out infinite;pointer-events:none;z-index:1}
+.btn.alt[data-plan=premium]::after{background:linear-gradient(100deg,transparent,rgba(15,118,110,.14),transparent)}
+@keyframes shine{0%{transform:translateX(-160%) skewX(-18deg)}28%,100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes wig{0%,86%,100%{transform:none}88%{transform:rotate(-2deg) scale(1.02)}90%{transform:rotate(2deg) scale(1.02)}92%{transform:rotate(-1.5deg)}94%{transform:rotate(1deg)}96%{transform:rotate(0)}}
+.plan.main::before{content:"";position:absolute;inset:-3px;border-radius:23px;box-shadow:0 0 0 2.5px rgba(255,200,61,.9),0 0 34px 4px rgba(255,200,61,.55);opacity:.35;animation:glow 2.8s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+.plan.main{isolation:isolate}
+@keyframes glow{to{opacity:1}}
+.sheen{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none}
+.sheen::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,236,170,.38),transparent);transform:translateX(-120%) skewX(-14deg);animation:sweep 4.5s ease-in-out 1s infinite}
+@keyframes sweep{0%{transform:translateX(-120%) skewX(-14deg)}35%,100%{transform:translateX(320%) skewX(-14deg)}}
+.plan.main .pp{display:inline-block;transform-origin:left 70%;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.plan.main .tag{animation:bob 2.6s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes bob{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(-5px)}80%{transform:translateY(0)}88%{transform:translateY(-2px)}}
+.bar{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+/* hero entrance */
+.js .he{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--d)*90ms + 80ms)}
+.js .he-r{opacity:0;transform:translateY(24px) scale(.97);animation:rise 1s cubic-bezier(.2,.75,.25,1) .25s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.75,.25,1),transform .7s cubic-bezier(.2,.75,.25,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rv.pop{transform:translateY(22px) scale(.95)}
+.js .rv.in{opacity:1;transform:none}
+.stats b{font-variant-numeric:tabular-nums}
+/* carousel slide/zoom */
+.slide img{transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .55s;transform:scale(.94);opacity:.6}
+.slide span{transition:opacity .4s;opacity:.4}
+.slide[aria-current=true] img{transform:none;opacity:1}
+.slide[aria-current=true] span{opacity:1}
+@media(prefers-reduced-motion:reduce){
+ .btn,.btn::after,.plan.main::before,.sheen::after,.pp,.plan .tag,.js .he,.js .he-r{animation:none!important}
+ .btn[data-plan]::after,.sheen{display:none}
+ .plan.main::before{opacity:.8}
+ .js .he,.js .he-r,.js .rv{opacity:1!important;transform:none!important;transition:none!important}
+ .slide img{transform:none;opacity:1}.slide span{opacity:1}
+}
 @media(min-width:701px){.look .car{--w:21%}}
 @media(min-width:1100px){.look .car{--w:17%}}
 @media(max-width:980px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}.prom{grid-template-columns:repeat(2,minmax(0,1fr))}header nav{display:none}}
@@ -223,7 +263,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
  .hero .lead{font-size:15.5px;margin-bottom:12px}.hero .tick{display:none}
  .mock{order:0;margin:-6px -8px 6px}.hero .wrap{gap:4px}
  .price{font-size:38px}.buy .btn{width:100%}
- .books{grid-template-columns:minmax(0,1fr)}.book .car{--w:58%}
+ .books{grid-template-columns:minmax(0,1fr)}.book .car{--w:78%}.look .track,.book .car .track{gap:8px}
  .daily{grid-template-columns:minmax(0,1fr)}
  .prom{grid-template-columns:minmax(0,1fr)}
  .plans{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -255,30 +295,30 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
 <section class="band hero">
   <div class="wrap">
     <div>
-      <div class="pill">For ages 3–6 · <b>English + हिंदी</b></div>
-      <h1>Less screen time. More learning. <em>6,034 printable pages</em> for your little one.</h1>
-      <p class="lead">7 printable books for reading, Hindi, numbers, thinking and fine-motor skills, plus a day-by-day plan so you always know what to do today.</p>
+      <div class="pill he" style="--d:0">For ages 3–6 · <b>English + हिंदी</b></div>
+      <h1 class="he" style="--d:1">Less screen time. More learning. <em>6,034 printable pages</em> for your little one.</h1>
+      <p class="lead he" style="--d:2">7 printable books for reading, Hindi, numbers, thinking and fine-motor skills, plus a day-by-day plan so you always know what to do today.</p>
       <ul class="tick">
         <li>Every page original, made for Indian families</li>
         <li>Just 15–20 happy minutes a day, no screen needed</li>
         <li>Print at home in colour or black and white</li>
       </ul>
-      <div class="buy">
+      <div class="buy he" style="--d:3">
         <div class="price">₹199<small>one-time · no subscription</small></div>
         <a class="btn" href="#pricing" data-plan="bundle">Get the complete bundle</a>
       </div>
-      <a class="trylink" href="#pricing" data-plan="free"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Not sure? Download Week 1 free</a>
-      <ul class="trust">
+      <a class="trylink he" style="--d:4" href="#pricing" data-plan="free"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Not sure? Download Week 1 free</a>
+      <ul class="trust he" style="--d:5">
         <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout, UPI and cards</li>
         <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Download in 1 minute</li>
       </ul>
     </div>
-    <div class="mock">
+    <div class="mock he-r">
       <picture>
         <source media="(max-width:700px)" srcset="img/hero-bundle-560.webp">
         <img src="img/hero-bundle.webp" width="1000" height="764" alt="The Nanhe Kadam bundle: Start Here guide on top of English, Hindi, numbers, maze, colouring and cut-and-glue pages" fetchpriority="high">
       </picture>
-      <div class="stamp"><b>7</b>books in one bundle</div>
+      <div class="stamp"><b data-count="7">7</b>books in one bundle</div>
     </div>
   </div>
 </section>
@@ -295,11 +335,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
 
 <section class="stats" aria-label="Bundle at a glance">
   <div class="wrap">
-    <div><b>6,034</b><span>A4 pages</span></div>
-    <div><b>7</b><span>books + plan</span></div>
-    <div><b>2</b><span>languages</span></div>
+    <div><b data-count="6034">6,034</b><span>A4 pages</span></div>
+    <div><b data-count="7">7</b><span>books + plan</span></div>
+    <div><b data-count="2">2</b><span>languages</span></div>
     <div><b>3–6</b><span>years</span></div>
-    <div class="x5"><b>15 min</b><span>a day</span></div>
+    <div class="x5"><b data-count="15" data-suffix=" min">15 min</b><span>a day</span></div>
   </div>
 </section>
 
@@ -422,10 +462,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
     <div class="center"><div class="kicker">Simple, one-time pricing</div><h2>Choose your plan</h2><p class="lead">Pay once, keep it forever. Print as many times as you like for your own children.</p></div>
     <div class="plans">
       <div class="plan main">
-        <span class="tag">Most popular</span>
+        <span class="sheen" aria-hidden="true"></span>
+        <span class="tag">Recommended</span>
         <h3>Complete Bundle</h3>
         <div class="for">Ages 3–6 · English + हिंदी</div>
-        <div class="amt">₹199 <small>one-time</small></div>
+        <div class="amt"><span class="pp">₹199</span> <small>one-time</small></div>
         <a class="btn" href="#pricing" data-plan="bundle">Get the bundle · ₹199</a>
         <p class="fine">Instant download · UPI and cards</p>
         <ul class="tick">
@@ -531,12 +572,12 @@ const P={"en-meet-aa":"Meet the letter Aa","en-which-start":"Which start with Aa
 const slide=(id,sizes)=>`<button type="button" class="slide" data-p="${id}" data-cap="${esc(P[id])}"><img src="img/pages/${id}-440.webp" srcset="img/pages/${id}-440.webp 440w, img/pages/${id}-900.webp 900w" sizes="${sizes}" width="440" height="622" loading="lazy" decoding="async" alt="${esc(P[id])}"><span>${esc(P[id])}</span></button>`;
 
 const heroPages=["en-meet-aa","hi-swar-chart","nu-chart","ac-maze","cg-sea-vehicles","co-finish","ws-fruits","pl-meet-a","hi-trace-words","ac-path","cg-land-water-sky","nu-path","co-wave","ws-hindi-hunt"];
-document.querySelector('[data-car=hero]').innerHTML=`<div class="track">${heroPages.map(id=>slide(id,"(max-width:700px) 62vw, (max-width:1100px) 21vw, 190px")).join('')}</div><div class="dots" role="group" aria-label="Choose a page"></div>`;
+document.querySelector('[data-car=hero]').innerHTML=`<div class="track">${heroPages.map(id=>slide(id,"(max-width:700px) 80vw, (max-width:1100px) 21vw, 190px")).join('')}</div><div class="dots" role="group" aria-label="Choose a page"></div>`;
 
 const books=[["English Alphabet","1,300 pages","50 pages for every letter A–Z: sounds, tracing on 4-line ruling, beginning sounds, mazes.",["en-meet-aa","en-which-start","en-hidden-picture","en-giant-a"]],["Hindi Master · हिंदी","409 pages","All स्वर, व्यंजन, क्ष त्र ज्ञ, 12 मात्राएँ and बारहखड़ी, with a parent pronunciation guide.",["hi-swar-chart","hi-trace-words","hi-find-letter","hi-which-start"]],["Numbers and Counting","311 pages","0–20 in depth, comparing, adding, taking away, number lines, charts to 100, answer keys.",["nu-chart","nu-write-13","nu-path","nu-draw"]],["20 Learning Activities","2,000 pages","Mazes, dot-to-dot, shadows, odd one out, patterns, sorting, picture sudoku and more.",["ac-odd-one-out","ac-maze","ac-path","ac-shadow","ac-match","ac-find-fruits"]],["Cut and Glue","1,062 pages","14 cut-and-paste activities. Every sheet has its own glue board and pieces.",["cg-sea-vehicles","cg-big-small","cg-land-water-sky","cg-first-letter"]],["Colouring and Drawing","561 pages","300 big pictures named in English and Hindi, finish the picture, grid copying.",["co-finish","co-magnet","co-arm","co-wave"]],["Word Search","391 pages","300 picture word searches in 3 levels, 40 Hindi letter hunts, all answer keys.",["ws-fruits","ws-on-the-move","ws-hindi-hunt"]],["Bonus: 4-Week Plan","61 pages","Day-by-day plan for ages 3–5 with the exact words to say. Plus the Start Here guide.",["pl-cover","pl-meet-a","pl-number-1","sh-cover"],1]];
-document.getElementById('books').innerHTML=books.map(b=>`<article class="book${b[4]?' bonus':''}"><div class="car" aria-roledescription="carousel" aria-label="${esc(b[0])}: sample pages"><div class="track">${b[3].map(id=>slide(id,"(max-width:700px) 58vw, (max-width:980px) 36vw, 200px")).join('')}</div><div class="dots" role="group" aria-label="Choose a page"></div></div><div class="t"><div class="n">${b[1]}</div><h3>${b[0]}</h3><p>${b[2]}</p></div></article>`).join('');
+document.getElementById('books').innerHTML=books.map(b=>`<article class="book${b[4]?' bonus':''}"><div class="car" aria-roledescription="carousel" aria-label="${esc(b[0])}: sample pages"><div class="track">${b[3].map(id=>slide(id,"(max-width:700px) 78vw, (max-width:980px) 36vw, 200px")).join('')}</div><div class="dots" role="group" aria-label="Choose a page"></div></div><div class="t"><div class="n">${b[1]}</div><h3>${b[0]}</h3><p>${b[2]}</p></div></article>`).join('');
 
-/* carousels: auto-slide every 2.5 s, swipe, dots, pause on touch/hover/focus, off-screen and reduced motion */
+/* carousels: auto-slide every 1.8 s, swipe, dots, pause on touch/hover/focus, off-screen and reduced motion */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dlg=document.getElementById('zoom'),zimg=document.getElementById('zimg'),zcap=document.getElementById('zcap');
 document.querySelectorAll('.car').forEach((car,ci)=>{
@@ -544,7 +585,7 @@ document.querySelectorAll('.car').forEach((car,ci)=>{
   dots.innerHTML=sl.map((s,k)=>`<button type="button" aria-label="Show page ${k+1} of ${sl.length}: ${s.dataset.cap}"></button>`).join('');
   const db=[...dots.children];let idx=-1,hold=false,seen=false,resume=0;
   const near=()=>{const c=tr.scrollLeft+tr.clientWidth/2;let b=0,bd=1e9;sl.forEach((s,k)=>{const d=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(d<bd){bd=d;b=k}});return b};
-  const mark=()=>{const k=near();if(k===idx)return;idx=k;db.forEach((d,j)=>d.setAttribute('aria-current',j===k));[k+1,k+2].forEach(j=>{const im=sl[j]&&sl[j].querySelector('img');if(im)im.loading='eager'})};
+  const mark=()=>{const k=near();if(k===idx)return;idx=k;db.forEach((d,j)=>d.setAttribute('aria-current',j===k));sl.forEach((x,j)=>x.setAttribute('aria-current',j===k));[k+1,k+2].forEach(j=>{const im=sl[j]&&sl[j].querySelector('img');if(im)im.loading='eager'})};
   const go=k=>{const s=sl[k];tr.scrollTo({left:s.offsetLeft-(tr.clientWidth-s.offsetWidth)/2,behavior:reduce?'auto':'smooth'})};
   let raf=0;tr.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;mark()})},{passive:true});
   mark();
@@ -558,7 +599,7 @@ document.querySelectorAll('.car').forEach((car,ci)=>{
   dlg.addEventListener('close',()=>later(2500));
   if(reduce)return;
   new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting}),{threshold:.5}).observe(car);
-  setTimeout(()=>setInterval(()=>{if(hold||!seen||document.hidden||dlg.open)return;go(idx+1>=sl.length?0:idx+1)},2500),ci*370);
+  setTimeout(()=>setInterval(()=>{if(hold||!seen||document.hidden||dlg.open)return;go(idx+1>=sl.length?0:idx+1)},1800),ci*290);
 });
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 
@@ -566,6 +607,25 @@ const mail=`<a href="mailto:${esc(email)}">${esc(email)}</a>`;
 const faqs=[["Is this a printed book?","No. You get PDFs to print at home or at any print shop. Print one week at a time; you never need to print everything."],["How do I get the files after paying?","Right after payment you see your download links, and they arrive by email too. The files are large, so download them on Wi-Fi. You can download them again any time from the email."],["What's the difference between ₹199 and ₹399?","Both plans include all 7 books (6,034 pages), the 4-week day-by-day plan, the Start Here and age guides, answer keys, the star chart and certificate. Premium adds priority WhatsApp help (the number is shared after purchase) and free future updates and new books."],["Can I try it before I buy?",`Yes. <a href="#pricing" data-plan="free">Download Week 1 free</a>: the parent guide and all 14 pages of Week 1, with no sign-up.`],["Can I get a refund?",`All sales are final because the files are delivered instantly. That's why Week 1 is free to try first. If a file is missing, won't open or is damaged, email ${mail} and we'll fix or replace it.`],["Will I really use 6,000 pages?","You don't need to. The bundle is built to last from age 3 to 6. The Start Here guide and the 4-week plan tell you which pages to pick each day, so you're never lost in a big folder."],["My child is 3. Is it too early?","No. The age guide shows exactly which pages suit 3-year-olds: colouring, Easy cut and glue, “meet the letter” pages and numbers 1–5. The harder pages wait until your child is ready."],["Do I need to know Hindi to teach it?","No. Every Hindi letter has a simple pronunciation note for parents, so it works for families outside the Hindi belt and abroad."],["Which board or school is it for?","It covers the foundation skills every board expects before and in Class 1: letter sounds, Hindi letters, numbers to 20, pencil control and thinking skills. It isn't tied to one textbook."],["Can I print in black and white?","Yes. Almost every page works in black and white. For cut and glue, slightly thicker paper (100 gsm) is easier for little hands."],["Can I use it for my second child?","Yes. Print as many times as you like for the children in your own family. Please don't share the files or resell them."],["Is it copied from somewhere?","No. Every page was made by NEXZEE Digital Solutions for Nanhe Kadam. It isn't a resale (PLR) pack. Pictures come from Google's open-source Noto Emoji artwork."],["How do I get help?",`Email ${mail}. We're happy to help with printing, downloads or choosing pages.`]];
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
+
+/* scroll reveal, staggered; cards pop in; numbers count up */
+{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const groups=[['.band .kicker, .band h2, .band .lead, .band > .wrap > p, .problem p, .split .tick li, .hindi .letters, .hint, .sum, .daily > div, .cmp, .try, .final-sale, .maker, .final .row, details',0],['.skill, .book, .steps li, .age, .prom > div, .plan, .vs > div',1]];
+const all=[];
+groups.forEach(([sel,pop])=>document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;el.classList.add('rv');if(pop)el.classList.add('pop');all.push(el)}));
+/* stagger siblings */
+const seen=new Map();all.forEach(el=>{const p=el.parentElement;const n=seen.get(p)||0;el.style.setProperty('--i',Math.min(n,6));seen.set(p,n+1)});
+const fmt=n=>n.toLocaleString('en-IN');
+const count=el=>{const to=+el.dataset.count,suf=el.dataset.suffix||'';if(R||el.dataset.done)return;el.dataset.done=1;const t0=performance.now(),d=to>100?1400:900;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e))+suf;if(k<1)requestAnimationFrame(step)};el.textContent='0'+suf;requestAnimationFrame(step)};
+if(R||!('IntersectionObserver' in window)){all.forEach(e=>e.classList.add('in'));}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+ all.forEach(e=>io.observe(e));
+ const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);co.unobserve(e.target)}}),{threshold:.6});
+ document.querySelectorAll('[data-count]').forEach(e=>co.observe(e));
+}
+}
 const bar=document.getElementById('bar'),hero=document.querySelector('.hero'),pr=document.getElementById('pricing');
 let hv=true,pv=false;const upd=()=>bar.classList.toggle('on',!hv&&!pv);
 new IntersectionObserver(es=>{es.forEach(e=>{hv=e.isIntersecting});upd()}).observe(hero);
