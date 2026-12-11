@@ -252,6 +252,40 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
  .js .he,.js .he-r,.js .rv{opacity:1!important;transform:none!important;transition:none!important}
  .slide img{transform:none;opacity:1}.slide span{opacity:1}
 }
+/* strong CTAs: header button + sticky bar (transform / opacity / box-shadow only) */
+.ctaw{position:relative;display:inline-flex;border-radius:12px;isolation:isolate;flex:none}
+.ctaw::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px rgba(255,200,61,.85),0 0 16px 2px rgba(255,200,61,.6);opacity:0;transform:scale(1);animation:ring 2s cubic-bezier(.2,.7,.3,1) infinite;pointer-events:none;z-index:-1}
+@keyframes ring{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.16,1.55)}}
+header{overflow-x:clip}
+.bar{overflow:hidden}.bar .ctaw::before{animation-name:ringS}
+@keyframes ringS{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.1,1.3)}}
+header .ctaw{border-radius:10px;animation:wig6 6s ease-in-out 2s infinite}
+@keyframes wig6{0%,90%,100%{transform:none}92%{transform:rotate(-2deg)}94%{transform:rotate(2deg)}96%{transform:rotate(-1deg)}98%{transform:rotate(0)}}
+.btn.cta{animation:none;transition:transform .18s cubic-bezier(.3,.7,.4,1.4),box-shadow .2s}
+.btn.cta .arr{display:inline-block;font-style:normal;font-weight:700;margin-left:-2px;animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{0%,55%,100%{transform:translateX(0)}25%{transform:translateX(4px)}}
+@media(hover:hover){.btn.cta:hover{transform:scale(1.05)}}
+.btn.cta:active{transform:scale(.96)}
+.rip{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);opacity:.9;animation:rip .55s ease-out forwards;pointer-events:none;z-index:2}
+@keyframes rip{to{transform:scale(16);opacity:0}}
+.breathe{animation:breathe 2s ease-in-out infinite}
+.breathe::after{content:"";position:absolute;inset:-4px;border-radius:16px;box-shadow:0 0 22px 6px rgba(255,200,61,.55);opacity:.45;animation:gglow 2s ease-in-out infinite;pointer-events:none;z-index:-2}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes gglow{0%,100%{opacity:.35}50%{opacity:.9}}
+.bar{border-top:1px solid #f3c44a;box-shadow:0 -10px 28px -6px rgba(11,79,74,.22),0 -1px 0 rgba(255,200,61,.35)}
+.bar .bi b{display:block}
+.bar.first{animation:barIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barIn{0%{transform:translateY(110%)}60%{transform:translateY(-7px)}80%{transform:translateY(2px)}100%{transform:none}}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media(max-width:820px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
+@media(max-width:380px){.bar{gap:8px;padding-left:12px;padding-right:12px}.bar .bi small{font-size:11.5px}.bar .btn{padding:0 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){
+ .ctaw,.ctaw::before,.breathe,.breathe::after,.btn.cta .arr,.bar.first{animation:none!important}
+ .ctaw::before{display:none}
+ .btn.cta{box-shadow:0 0 0 2px rgba(255,200,61,.9),0 0 18px 3px rgba(255,200,61,.55)!important;transition:none}
+ .breathe::after{opacity:.5}
+ .rip{display:none}
+}
 @media(min-width:701px){.look .car{--w:21%}}
 @media(min-width:1100px){.look .car{--w:17%}}
 @media(max-width:980px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}.prom{grid-template-columns:repeat(2,minmax(0,1fr))}header nav{display:none}}
@@ -287,7 +321,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Nanhe Kadam home">Nanhe Kadam <small>नन्हे कदम</small></a>
     <nav aria-label="Sections"><a href="#look">Sample pages</a><a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-    <a class="btn" href="#pricing">Get it for ₹199</a>
+    <span class="ctaw"><a class="btn cta" href="https://superprofile.bio/vp/nanhe-kadam-bundle" data-plan="bundle"><span>Get it for ₹199</span><i class="arr" aria-hidden="true">→</i></a></span>
   </div>
 </header>
 
@@ -554,7 +588,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1c4642;padding-top:18px;fon
   </div>
 </footer>
 
-<div class="bar" id="bar"><div><b>₹199</b><small>one-time · 6,034 pages</small></div><a class="btn" href="#pricing" data-plan="bundle">Get the bundle</a></div>
+<div class="bar" id="bar" aria-label="Buy the bundle"><div class="bi"><b>₹199</b><small>Instant download · 9 PDFs</small></div><span class="ctaw breathe"><a class="btn cta" href="https://superprofile.bio/vp/nanhe-kadam-bundle" data-plan="bundle"><span>Get the bundle</span><i class="arr" aria-hidden="true">→</i></a></span></div>
 
 <script src="js/config.js"></script>
 <script>
@@ -626,10 +660,17 @@ else{
  document.querySelectorAll('[data-count]').forEach(e=>co.observe(e));
 }
 }
-const bar=document.getElementById('bar'),hero=document.querySelector('.hero'),pr=document.getElementById('pricing');
-let hv=true,pv=false;const upd=()=>bar.classList.toggle('on',!hv&&!pv);
-new IntersectionObserver(es=>{es.forEach(e=>{hv=e.isIntersecting});upd()}).observe(hero);
+const bar=document.getElementById('bar'),pr=document.getElementById('pricing'),ft=document.querySelector('footer');
+let pv=false,fv=false,shown=false;
+const upd=()=>{const on=scrollY>400&&!pv&&!fv;bar.classList.toggle('on',on);if(on&&!shown){shown=true;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){bar.classList.add('first');bar.addEventListener('animationend',()=>bar.classList.remove('first'),{once:true})}}};
+addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
 new IntersectionObserver(es=>{es.forEach(e=>{pv=e.isIntersecting});upd()},{threshold:.15}).observe(pr);
+new IntersectionObserver(es=>{es.forEach(e=>{fv=e.isIntersecting});upd()}).observe(ft);
+upd();
+/* pause all animations while the tab is hidden */
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('paused',document.hidden));
+/* tap ripple from the touch point */
+document.querySelectorAll('.btn.cta').forEach(b=>b.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(()=>d.remove(),600)}));
 }
 </script>
 <script src="js/track.js" defer></script>
